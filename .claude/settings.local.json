@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\"; Start-Process powershell -ArgumentList \"-NoExit\", \"-Command\", \"cd 'c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge'; streamlit run dashboard\\\\app.py\")",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8501\" -UseBasicParsing -TimeoutSec 8)",
+      "PowerShell(Receive-Job -Id 1 -Keep 2>&1)",
+      "PowerShell(netstat -an)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8501,8502 -ErrorAction SilentlyContinue)",
+      "PowerShell(cd \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\"; $p = Start-Process -FilePath \"python\" -ArgumentList \"-m streamlit run dashboard\\\\app.py\" -WorkingDirectory \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\" -PassThru -WindowStyle Normal; Start-Sleep -Seconds 8; $p.HasExited; $p.Id)",
+      "PowerShell(Start-Sleep -Seconds 2; try { $r = Invoke-WebRequest -Uri \"http://localhost:8501\" -UseBasicParsing -TimeoutSec 5; $r.StatusCode } catch { \"Fehler: $_\" })",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:8501\" -UseBasicParsing; if \\($r.Content -match \"Traceback|Error|exception\"\\) { \"APP FEHLER GEFUNDEN\" } else { \"Keine Fehler im HTML\" }; $r.Content.Length)",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:8501\" -UseBasicParsing; $r.Content | Select-String -Pattern \"Traceback|Error\" -Context 2)",
+      "PowerShell($h = Invoke-WebRequest -Uri \"http://localhost:8501/_stcore/health\" -UseBasicParsing; $h.Content)",
+      "PowerShell(Start-Process \"http://localhost:8501\")",
+      "PowerShell(Get-Process -Name python -ErrorAction SilentlyContinue)",
+      "PowerShell(Start-Process -FilePath \"python\" -ArgumentList \"-m streamlit run dashboard\\\\app.py\" -WorkingDirectory \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\" -PassThru | Select-Object Id; Start-Sleep -Seconds 8; try { \\(Invoke-WebRequest -Uri \"http://localhost:8501/_stcore/health\" -UseBasicParsing -TimeoutSec 5\\).Content } catch { \"Noch nicht bereit\" })",
+      "PowerShell(Stop-Process -Force)",
+      "PowerShell(Start-Process -FilePath \"python\" -ArgumentList \"-m streamlit run dashboard\\\\app.py\" -WorkingDirectory \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\" -PassThru)",
+      "PowerShell(Start-Process -FilePath \"python\" -ArgumentList \"-m streamlit run dashboard\\\\app.py\" -WorkingDirectory \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\" -PassThru | Select-Object Id; Start-Sleep -Seconds 8; try { \\(Invoke-WebRequest -Uri \"http://localhost:8501/_stcore/health\" -UseBasicParsing -TimeoutSec 5\\).Content } catch { \"not ready\" })",
+      "PowerShell(Start-Sleep -Seconds 3; $job = Start-Job { python -m streamlit run \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\\\\dashboard\\\\app.py\" --server.headless true --server.port 8502 2>&1 }; Start-Sleep -Seconds 8; Receive-Job $job -Keep | Where-Object { $_ -match \"Error|Traceback|error\" } | Select-Object -First 20)",
+      "PowerShell(Start-Process -FilePath \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\\\\START.bat\")",
+      "PowerShell(Start-Sleep -Seconds 8; try { \\(Invoke-WebRequest -Uri \"http://localhost:8501/_stcore/health\" -UseBasicParsing -TimeoutSec 5\\).Content } catch { \"not ready yet\" })",
+      "PowerShell(Get-Process -Name python -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; Start-Process -FilePath \"python\" -ArgumentList \"-m streamlit run dashboard\\\\app.py\" -WorkingDirectory \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\" -PassThru | Select-Object Id; Start-Sleep -Seconds 8; try { \\(Invoke-WebRequest -Uri \"http://localhost:8501/_stcore/health\" -UseBasicParsing -TimeoutSec 5\\).Content } catch { \"not ready\" })",
+      "PowerShell(Get-Process -Name python -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; Start-Process -FilePath \"python\" -ArgumentList \"-m streamlit run dashboard\\\\app.py\" -WorkingDirectory \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\" -PassThru | Select-Object Id; Start-Sleep -Seconds 9; try { \\(Invoke-WebRequest -Uri \"http://localhost:8501/_stcore/health\" -UseBasicParsing -TimeoutSec 5\\).Content } catch { \"not ready\" })",
+      "PowerShell(New-Item -ItemType Directory -Force \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\\\\.streamlit\")",
+      "PowerShell(Copy-Item \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\\\\dashboard\\\\app.py\" \"c:\\\\Users\\\\2002r\\\\Documents\\\\NQ_Edge\\\\dashboard\\\\app_backup.py\")"
+    ]
+  }
+}

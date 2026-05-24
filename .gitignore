@@ -1,0 +1,13 @@
+# Raw data (too large for git)
+data/
+
+# SQLite database (rebuilt locally via backtest.py)
+edge_analyzer.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Backup files
+dashboard/app_backup.py
